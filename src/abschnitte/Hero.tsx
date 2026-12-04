@@ -11,8 +11,8 @@ import "./Hero.css";
    Links steht, was Sherka macht, mit genau einem Knopf. In der Mitte steht ein
    Laptop als echtes 3D-Objekt (Bildschirm und Tastaturfläche sind zwei Ebenen
    im Raum), davor ein Handy, dahinter das Licht des Bildschirms. Rechts wählt
-   man, welche der vier Kundenseiten im Gerät läuft; darunter steht die in
-   diesem Browser gemessene Ladezeit dieser Seite.
+   man, welche der vier Kundenseiten im Gerät läuft; darunter steht, was ein
+   Kunde über seine Seite sagt (echtes Zitat, freigegeben).
 
    Regeln aus den Skills: Titel höchstens zwei Zeilen, Text unter 20 Wörtern,
    ein Knopf, alles im ersten Bildschirm, nichts Erfundenes im Gerät, am Handy
@@ -20,43 +20,8 @@ import "./Hero.css";
 
 const WECHSEL_MS = 4500;
 
-function zahl(sek: number, sprache: string) {
-  return sek.toFixed(2).replace(".", ",") + (sprache === "fr" ? " s" : " s");
-}
-
 function handyBild(bild: string) {
   return bild.replace(/\.webp$/, "-mobile.webp");
-}
-
-/** Misst, wann der grösste Inhalt dieser Seite sichtbar war (LCP). Safari kennt
-    LCP nicht, dort der erste Inhalt (FCP). Beides im Browser des Besuchers. */
-function useMessung() {
-  const [m, setM] = useState<{ wert: number; art: "lcp" | "fcp" } | null>(null);
-  useEffect(() => {
-    let lcp = 0;
-    let po: PerformanceObserver | undefined;
-    try {
-      if (PerformanceObserver.supportedEntryTypes?.includes("largest-contentful-paint")) {
-        po = new PerformanceObserver((l) => {
-          for (const e of l.getEntries()) lcp = e.startTime;
-        });
-        po.observe({ type: "largest-contentful-paint", buffered: true });
-      }
-    } catch {
-      /* ohne Messung bleibt die Anzeige beim Platzhalter */
-    }
-    const fertig = () =>
-      setTimeout(() => {
-        po?.disconnect();
-        if (lcp > 0) return setM({ wert: lcp / 1000, art: "lcp" });
-        const fcp = performance.getEntriesByName("first-contentful-paint")[0];
-        if (fcp) setM({ wert: fcp.startTime / 1000, art: "fcp" });
-      }, 250);
-    if (document.readyState === "complete") fertig();
-    else addEventListener("load", fertig, { once: true });
-    return () => po?.disconnect();
-  }, []);
-  return m;
 }
 
 /** Neigt die Szene zur Maus. Weich nachgeführt, jederzeit unterbrechbar. */
@@ -102,7 +67,6 @@ export function Hero() {
   const abschnitt = useRef<HTMLElement>(null);
   useScrollFortschritt(abschnitt, abschnitt, "raus");
   useNeigung(abschnitt);
-  const messung = useMessung();
 
   const [aktiv, setAktiv] = useState(0);
   // Der Wechsel läuft von selbst, bis jemand selbst wählt. Er ruht, solange
@@ -126,6 +90,9 @@ export function Hero() {
     const id = setTimeout(() => setAktiv((a) => (a + 1) % projekte.length), WECHSEL_MS);
     return () => clearTimeout(id);
   }, [wechselt, aktiv]);
+
+  // Zitat zum gewählten Beispiel, sonst das erste vorhandene.
+  const stimme = projekte[aktiv]?.stimme ? projekte[aktiv] : projekte.find((p) => p.stimme);
 
   const waehle = (i: number) => {
     setAktiv(i);
@@ -265,19 +232,14 @@ export function Hero() {
             ))}
           </ul>
 
-          <div className="mess" role="group" aria-label={h.messTitel}>
-            <span className="mess-titel">{h.messTitel}</span>
-            <span className="mess-label">{messung?.art === "fcp" ? h.messFcp : h.messLcp}</span>
-            <strong className="mess-wert">{messung ? zahl(messung.wert, sprache) : "…"}</strong>
-            <span className="mess-balken" aria-hidden="true">
-              <span
-                style={{
-                  "--anteil": messung ? Math.min(1, messung.wert / (messung.art === "fcp" ? 1.8 : 2.5)) : 0,
-                } as React.CSSProperties}
-              />
-            </span>
-            <span className="mess-hinweis">{messung?.art === "fcp" ? h.messRichtFcp : h.messRichtLcp}</span>
-          </div>
+          {stimme?.stimme && stimme.stimmeVon && (
+            <figure className="stimme" key={stimme.domain}>
+              <blockquote>
+                <p>{stimme.stimme[sprache]}</p>
+              </blockquote>
+              <figcaption>{stimme.stimmeVon[sprache]}</figcaption>
+            </figure>
+          )}
         </div>
       </div>
     </section>

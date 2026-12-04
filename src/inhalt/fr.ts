@@ -46,11 +46,6 @@ export const fr: Woerter = typoFr({
     zeigen: "Afficher {domain} sur l'appareil",
     laptopAlt: "{domain} sur un ordinateur portable",
     handyAlt: "{domain} sur un smartphone",
-    messTitel: "Mesuré à l'instant sur votre appareil",
-    messLcp: "Page affichée en",
-    messFcp: "Premier contenu affiché en",
-    messRichtLcp: "Google recommande : moins de 2,5 secondes",
-    messRichtFcp: "Google recommande : moins de 1,8 seconde",
   },
 
   intro: {

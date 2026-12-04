@@ -39,11 +39,6 @@ export const de = {
     zeigen: "{domain} im Gerät zeigen",
     laptopAlt: "{domain} auf einem Laptop",
     handyAlt: "{domain} auf einem Handy",
-    messTitel: "Soeben bei Ihnen gemessen",
-    messLcp: "Diese Seite sichtbar nach",
-    messFcp: "Erster Inhalt sichtbar nach",
-    messRichtLcp: "Google empfiehlt: unter 2,5 Sekunden",
-    messRichtFcp: "Google empfiehlt: unter 1,8 Sekunden",
   },
 
   intro: {

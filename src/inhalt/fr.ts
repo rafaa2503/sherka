@@ -13,7 +13,7 @@ import { typoFr } from "../lib/typo";
 
 export const fr: Woerter = typoFr({
   meta: {
-    titel: "Création de site internet pour PME et indépendants | Sherka",
+    titel: "Création de site internet en Suisse : des sites qui amènent des clients | Sherka",
     beschreibung:
       "Nous créons et entretenons des sites internet qui amènent des demandes aux salons, cabinets, restaurants et artisans. Le premier rendez-vous est gratuit.",
     ogTitel: "Des sites internet pensés pour vous amener des clients.",
@@ -59,6 +59,8 @@ export const fr: Woerter = typoFr({
     zurueck: "Exemple précédent",
     weiter: "Exemple suivant",
     bildAlt: "Page d'accueil de {domain}",
+    fallstudie: "Comment le site est construit",
+    fallstudiePfad: "/fr/realisations/bledi/",
   },
 
   vorteile: {
@@ -182,6 +184,8 @@ export const fr: Woerter = typoFr({
     ort: "Bienne",
     impressum: "Mentions légales",
     datenschutz: "Protection des données",
+    ueber: "À propos",
+    ueberPfad: "/fr/a-propos/",
     impressumPfad: "/fr/mentions-legales/",
     datenschutzPfad: "/fr/protection-des-donnees/",
   },

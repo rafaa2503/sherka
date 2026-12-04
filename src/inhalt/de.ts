@@ -6,7 +6,7 @@
 
 export const de = {
   meta: {
-    titel: "Webdesign für kleine Betriebe: gebaut und betreut | Sherka",
+    titel: "Webdesign Schweiz: Websites, die Kunden bringen | Sherka",
     beschreibung:
       "Wir bauen Websites für Salons, Praxen, Restaurants und Handwerker, die Anfragen bringen, und betreuen sie danach. Das Erstgespräch ist kostenlos.",
     ogTitel: "Websites, die Kunden bringen, statt nur gut auszusehen.",
@@ -52,6 +52,8 @@ export const de = {
     zurueck: "Vorheriges Beispiel",
     weiter: "Nächstes Beispiel",
     bildAlt: "Startseite von {domain}",
+    fallstudie: "So ist die Seite gebaut",
+    fallstudiePfad: "/arbeiten/bledi/",
   },
 
   vorteile: {
@@ -175,6 +177,8 @@ export const de = {
     ort: "Biel/Bienne",
     impressum: "Impressum",
     datenschutz: "Datenschutz",
+    ueber: "Über uns",
+    ueberPfad: "/ueber-uns/",
     impressumPfad: "/impressum/",
     datenschutzPfad: "/datenschutz/",
   },

@@ -74,6 +74,7 @@ export function Fuss() {
           <Marke />
         </span>
         <span className="leise">{t.fuss.ort}</span>
+        <a href={t.fuss.ueberPfad}>{t.fuss.ueber}</a>
         <a href={t.fuss.impressumPfad}>{t.fuss.impressum}</a>
         <a href={t.fuss.datenschutzPfad}>{t.fuss.datenschutz}</a>
         <span className="fuss-jahr mono leise">2026</span>

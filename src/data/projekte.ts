@@ -18,6 +18,9 @@ export type Projekt = {
   einbettbar: boolean;
   /* Was für eine Seite es ist, in Raffas Worten. */
   text: Record<Sprache, { was: string }>;
+  /* Echte Kundenstimme, gekürzt. FR ist das Original. Liegt schriftlich vor. */
+  stimme?: Record<Sprache, string>;
+  stimmeVon?: Record<Sprache, string>;
 };
 
 export const projekte: Projekt[] = [
@@ -33,6 +36,11 @@ export const projekte: Projekt[] = [
       de: { was: "Marokkanisches Restaurant in Biel" },
       fr: { was: "Restaurant marocain à Bienne" },
     },
+    stimme: {
+      de: "Ich bekomme regelmässig Komplimente von meinen Kunden für die Seite. Ich empfehle Sherka sehr.",
+      fr: "Je reçois régulièrement des compliments de la part de mes clients. Je recommande vivement Sherka.",
+    },
+    stimmeVon: { de: "Bledi, Biel", fr: "Bledi, Bienne" },
   },
   {
     domain: "bern-zahnarzt-team.ch",

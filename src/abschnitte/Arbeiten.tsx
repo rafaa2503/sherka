@@ -76,6 +76,11 @@ export function Arbeiten() {
               <a className="pfeillink" href={p.url} target="_blank" rel="noopener noreferrer">
                 {t.arbeiten.oeffnen}
               </a>
+              {p.domain === "bledi-bienne.ch" && (
+                <a className="pfeillink" href={t.arbeiten.fallstudiePfad}>
+                  {t.arbeiten.fallstudie}
+                </a>
+              )}
             </div>
           </li>
         ))}

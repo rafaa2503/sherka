@@ -1,16 +1,19 @@
 import { WOERTER, type Sprache } from "./sprache";
 import { DOMAIN, MAIL, TELEFON_ROH } from "./kontakt";
+import { BLEDI, UEBER } from "../inhalt/seiten";
 
 /* Kopfdaten pro vorgerenderter Seite: Titel, Beschreibung, kanonische
    Adresse, Sprachvarianten und strukturierte Daten. Nur Ort Biel/Bienne,
    keine Strasse, keine Preisangaben, keine Bewertungen. */
 
-export type SeitenArt = "start" | "impressum" | "datenschutz" | "404";
+export type SeitenArt = "start" | "impressum" | "datenschutz" | "bledi" | "ueber" | "404";
 
 const PFADE: Record<Exclude<SeitenArt, "404">, Record<Sprache, string>> = {
   start: { de: "/", fr: "/fr/" },
   impressum: { de: "/impressum/", fr: "/fr/mentions-legales/" },
   datenschutz: { de: "/datenschutz/", fr: "/fr/protection-des-donnees/" },
+  bledi: { de: "/arbeiten/bledi/", fr: "/fr/realisations/bledi/" },
+  ueber: { de: "/ueber-uns/", fr: "/fr/a-propos/" },
 };
 
 export function pfadVon(art: Exclude<SeitenArt, "404">, sprache: Sprache): string {
@@ -53,6 +56,19 @@ export function kopfDaten(sprache: Sprache, art: SeitenArt): Kopf {
     { hreflang: "x-default", href: DOMAIN + PFADE[art].de },
   ];
 
+  if (art === "bledi" || art === "ueber") {
+    const z = art === "bledi" ? BLEDI[sprache] : UEBER[sprache];
+    return {
+      lang,
+      titel: `${z.titel.replace(/\.$/, "")} | Sherka`,
+      beschreibung: z.beschreibung,
+      pfad,
+      alternativen,
+      ogTitel: z.titel,
+      ogBild: `${DOMAIN}/og-${sprache}.png`,
+    };
+  }
+
   if (art !== "start") {
     const titel = art === "impressum" ? t.fuss.impressum : t.fuss.datenschutz;
     return {
@@ -92,7 +108,7 @@ export function kopfDaten(sprache: Sprache, art: SeitenArt): Kopf {
       {
         "@type": "Person",
         "@id": `${DOMAIN}/#raffa`,
-        name: "Raffa Amro Elsherkasi",
+        name: "Rafaa El Sherkasi",
         jobTitle: sprache === "fr" ? "Développeur web" : "Webentwickler",
         knowsLanguage: ["de", "fr"],
         worksFor: { "@id": `${DOMAIN}/#firma` },

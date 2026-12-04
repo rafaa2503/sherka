@@ -21,7 +21,7 @@ export const IMPRESSUM: Record<Sprache, RechtText> = {
       {
         titel: "Verantwortlich",
         absaetze: [
-          "Raffa Amro Elsherkasi, handelnd unter Sherka",
+          "Rafaa El Sherkasi, handelnd unter Sherka",
           "Alfred-Aebi-Strasse 92",
           "2503 Biel/Bienne, Schweiz",
         ],
@@ -54,7 +54,7 @@ export const IMPRESSUM: Record<Sprache, RechtText> = {
     bloecke: [
       {
         titel: "Responsable",
-        absaetze: ["Raffa Amro Elsherkasi, sous le nom de Sherka", "Alfred-Aebi-Strasse 92", "2503 Bienne, Suisse"],
+        absaetze: ["Rafaa El Sherkasi, sous le nom de Sherka", "Alfred-Aebi-Strasse 92", "2503 Bienne, Suisse"],
       },
       { titel: "Contact", absaetze: [`Téléphone +41 78 745 00 47`, `E-mail ${MAIL}`] },
       { titel: "Forme juridique", absaetze: ["Entreprise individuelle, non inscrite au registre du commerce"] },
@@ -87,7 +87,7 @@ export const DATENSCHUTZ: Record<Sprache, RechtText> = {
     bloecke: [
       {
         titel: "Verantwortliche Person",
-        absaetze: [`Raffa Amro Elsherkasi, Alfred-Aebi-Strasse 92, 2503 Biel/Bienne, Schweiz. E-Mail ${MAIL}.`],
+        absaetze: [`Rafaa El Sherkasi, Alfred-Aebi-Strasse 92, 2503 Biel/Bienne, Schweiz. E-Mail ${MAIL}.`],
       },
       {
         titel: "Grundsatz",
@@ -135,7 +135,7 @@ export const DATENSCHUTZ: Record<Sprache, RechtText> = {
     bloecke: [
       {
         titel: "Personne responsable",
-        absaetze: [`Raffa Amro Elsherkasi, Alfred-Aebi-Strasse 92, 2503 Bienne, Suisse. E-mail ${MAIL}.`],
+        absaetze: [`Rafaa El Sherkasi, Alfred-Aebi-Strasse 92, 2503 Bienne, Suisse. E-mail ${MAIL}.`],
       },
       {
         titel: "Principe",

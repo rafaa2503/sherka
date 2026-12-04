@@ -2,24 +2,25 @@ import { STARTPFAD, useSprache } from "../lib/sprache";
 import { DATENSCHUTZ, IMPRESSUM } from "../inhalt/recht";
 import { typoFr } from "../lib/typo";
 import { Fuss } from "./Rahmen";
+import { Marke } from "./Marke";
 import "./Recht.css";
 
 /* Rechtsseiten und 404: vorgerendert, ohne JavaScript ausgeliefert. */
 
 export type RechtSeite = "impressum" | "datenschutz";
 
-function Schlicht({ children }: { children: React.ReactNode }) {
+export function Schlicht({ children, breit }: { children: React.ReactNode; breit?: boolean }) {
   const { sprache } = useSprache();
   return (
     <>
       <header className="recht-kopf">
         <div className="shell">
-          <a className="kopf-marke" href={STARTPFAD[sprache]} translate="no">
-            Sherka
+          <a className="kopf-marke" href={STARTPFAD[sprache]} translate="no" aria-label="Sherka">
+            <Marke />
           </a>
         </div>
       </header>
-      <main className="shell recht" id="inhalt">
+      <main className={breit ? "shell recht recht-breit" : "shell recht"} id="inhalt">
         {children}
       </main>
       <Fuss />

@@ -311,50 +311,29 @@
   }
 }
 
-.mess {
+.stimme {
+  margin: 0;
   display: grid;
-  gap: 2px;
+  gap: var(--a-2);
   padding-top: var(--a-4);
   border-top: 1px solid var(--linie);
+  animation: stimme-rein 600ms var(--ease-feder) both;
 }
-.mess-titel {
+.stimme blockquote { margin: 0; }
+.stimme p {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.stimme p::before { content: "«"; }
+.stimme p::after { content: "»"; }
+.stimme figcaption {
   font-size: var(--t-klein);
-  font-weight: 600;
   color: var(--leise);
 }
-.mess-label {
-  margin-top: var(--a-2);
-  font-size: var(--t-kote);
-  color: var(--leise);
-}
-.mess-wert {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.mess-balken {
-  position: relative;
-  height: 4px;
-  margin-top: var(--a-1);
-  border-radius: 99px;
-  background: var(--linie);
-  overflow: hidden;
-}
-.mess-balken span {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--gut);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--anteil));
-  transition: transform 1.4s var(--ease-feder);
-}
-.mess-hinweis {
-  margin-top: var(--a-1);
-  font-size: var(--t-kote);
-  color: var(--leise);
+@keyframes stimme-rein { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .stimme { animation: none; }
 }
 
 /* ---------- Ab 1100px: drei Spalten in einem Bildschirm ---------- */

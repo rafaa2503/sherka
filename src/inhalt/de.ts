@@ -6,7 +6,7 @@
 
 export const de = {
   meta: {
-    titel: "Webdesign für kleine Betriebe: gebaut und betreut | Sherka",
+    titel: "Webdesign Schweiz: Websites, die Kunden bringen | Sherka",
     beschreibung:
       "Wir bauen Websites für Salons, Praxen, Restaurants und Handwerker, die Anfragen bringen, und betreuen sie danach. Das Erstgespräch ist kostenlos.",
     ogTitel: "Websites, die Kunden bringen, statt nur gut auszusehen.",
@@ -32,18 +32,13 @@ export const de = {
 
   hero: {
     titel: "Mehr Kunden. Weniger Aufwand.",
-    unter: "Eine schöne Website haben viele. Wir bauen Ihnen eine, die Kunden bringt.",
+    unter: "Ob jemand anruft, entscheidet sich auf Ihrer Website. Wir bauen sie so, dass er es tut.",
     cta: "Erstgespräch anfragen",
     ctaHinweis: "Kostenlos und unverbindlich.",
     wahlTitel: "Von uns gebaut",
     zeigen: "{domain} im Gerät zeigen",
     laptopAlt: "{domain} auf einem Laptop",
     handyAlt: "{domain} auf einem Handy",
-    messTitel: "Soeben bei Ihnen gemessen",
-    messLcp: "Diese Seite sichtbar nach",
-    messFcp: "Erster Inhalt sichtbar nach",
-    messRichtLcp: "Google empfiehlt: unter 2,5 Sekunden",
-    messRichtFcp: "Google empfiehlt: unter 1,8 Sekunden",
   },
 
   intro: {
@@ -57,6 +52,8 @@ export const de = {
     zurueck: "Vorheriges Beispiel",
     weiter: "Nächstes Beispiel",
     bildAlt: "Startseite von {domain}",
+    fallstudie: "So ist die Seite gebaut",
+    fallstudiePfad: "/arbeiten/bledi/",
   },
 
   vorteile: {
@@ -158,6 +155,15 @@ export const de = {
     fehlerAnzahl: "Fehlende Angaben: {n}",
 
     datenschutzHinweis: "Ihre Angaben nutzen wir nur, um Ihnen zu antworten.",
+
+    schrittVon: "{n} von {gesamt}",
+    zurueck: "Zurück",
+    weiter: "Weiter",
+    ueberspringen: "Überspringen",
+    enterHinweis: "oder Enter drücken",
+    nameFrage: "Wie heissen Sie?",
+    erreichbarFrage: "Wie erreichen wir Sie?",
+    erreichbarFrageMitName: "Danke, {name}. Wie erreichen wir Sie?",
   },
 
   aktionsleiste: {
@@ -171,6 +177,8 @@ export const de = {
     ort: "Biel/Bienne",
     impressum: "Impressum",
     datenschutz: "Datenschutz",
+    ueber: "Über uns",
+    ueberPfad: "/ueber-uns/",
     impressumPfad: "/impressum/",
     datenschutzPfad: "/datenschutz/",
   },

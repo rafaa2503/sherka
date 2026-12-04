@@ -262,6 +262,7 @@ export function Kontakt() {
               {art === "zeit" && (
                 <Kacheln
                   frage={k.zeitLabel}
+                  hinweis={k.freiwillig}
                   optionen={k.zeit}
                   wert={zeit}
                   waehle={(w) => {
@@ -272,12 +273,14 @@ export function Kontakt() {
               )}
 
               {art === "betrieb" && (
-                <Feld id="a-betrieb" label={k.betriebLabel} gross wert={betriebStore} setze={setzeName} autoComplete="organization" />
+                <Feld id="a-betrieb" label={k.betriebLabel} hinweis={k.freiwillig} gross wert={betriebStore} setze={setzeName} autoComplete="organization" />
               )}
 
               {art === "text" && (
                 <div className="feld feld-gross">
-                  <label htmlFor="a-text">{k.textLabel}</label>
+                  <label htmlFor="a-text">
+                    {k.textLabel} <span className="lauf-freiwillig">{k.freiwillig}</span>
+                  </label>
                   <textarea
                     id="a-text"
                     rows={3}
@@ -424,12 +427,14 @@ export function Kontakt() {
    wählen auch die Tasten 1 bis 4. */
 function Kacheln({
   frage,
+  hinweis,
   optionen,
   wert,
   waehle,
   fehler,
 }: {
   frage: string;
+  hinweis?: string;
   optionen: { wert: string; text: string }[];
   wert: string;
   waehle: (v: string) => void;
@@ -453,7 +458,7 @@ function Kacheln({
   return (
     <div className="kacheln-gruppe" role="group" aria-labelledby="lauf-titel">
       <h3 className="lauf-titel" id="lauf-titel" tabIndex={-1}>
-        {frage}
+        {frage} {hinweis && <span className="lauf-freiwillig">{hinweis}</span>}
       </h3>
       <div className="kacheln">
         {optionen.map((o, i) => (
@@ -507,7 +512,7 @@ function Feld({
   return (
     <div className={gross ? "feld feld-gross" : "feld"}>
       <label htmlFor={id}>
-        {label} {hinweis && <span className="leise">{hinweis}</span>}
+        {label} {hinweis && <span className={gross ? "lauf-freiwillig" : "leise"}>{hinweis}</span>}
       </label>
       <input
         id={id}

@@ -39,7 +39,7 @@ export const fr: Woerter = typoFr({
 
   hero: {
     titel: "Plus de clients. Moins de tracas.",
-    unter: "Beaucoup d'entreprises ont un beau site. Nous créons le vôtre pour qu'il vous amène des clients.",
+    unter: "C'est sur votre site que l'on décide de vous appeler ou non. Nous le construisons pour qu'on vous appelle.",
     cta: "Prendre rendez-vous",
     ctaHinweis: "Gratuit et sans engagement.",
     wahlTitel: "Nos réalisations",
@@ -165,6 +165,15 @@ export const fr: Woerter = typoFr({
     fehlerAnzahl: "Champs à compléter : {n}",
 
     datenschutzHinweis: "Nous n'utilisons vos données que pour vous répondre.",
+
+    schrittVon: "{n} sur {gesamt}",
+    zurueck: "Retour",
+    weiter: "Continuer",
+    ueberspringen: "Passer",
+    enterHinweis: "ou appuyez sur Entrée",
+    nameFrage: "Comment vous appelez-vous ?",
+    erreichbarFrage: "Comment vous joindre ?",
+    erreichbarFrageMitName: "Merci, {name}. Comment vous joindre ?",
   },
 
   aktionsleiste: {

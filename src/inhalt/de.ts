@@ -32,7 +32,7 @@ export const de = {
 
   hero: {
     titel: "Mehr Kunden. Weniger Aufwand.",
-    unter: "Eine schöne Website haben viele. Wir bauen Ihnen eine, die Kunden bringt.",
+    unter: "Ob jemand anruft, entscheidet sich auf Ihrer Website. Wir bauen sie so, dass er es tut.",
     cta: "Erstgespräch anfragen",
     ctaHinweis: "Kostenlos und unverbindlich.",
     wahlTitel: "Von uns gebaut",
@@ -158,6 +158,15 @@ export const de = {
     fehlerAnzahl: "Fehlende Angaben: {n}",
 
     datenschutzHinweis: "Ihre Angaben nutzen wir nur, um Ihnen zu antworten.",
+
+    schrittVon: "{n} von {gesamt}",
+    zurueck: "Zurück",
+    weiter: "Weiter",
+    ueberspringen: "Überspringen",
+    enterHinweis: "oder Enter drücken",
+    nameFrage: "Wie heissen Sie?",
+    erreichbarFrage: "Wie erreichen wir Sie?",
+    erreichbarFrageMitName: "Danke, {name}. Wie erreichen wir Sie?",
   },
 
   aktionsleiste: {

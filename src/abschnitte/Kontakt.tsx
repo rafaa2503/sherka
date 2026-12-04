@@ -7,10 +7,13 @@ import { FORMULAR_AUS, MAIL_MUSTER, sendeAnfrage, telGueltig } from "../lib/form
 import { IconMail, IconPhone, IconWhatsapp } from "./Icons";
 import "./Kontakt.css";
 
-/* Kontakt: WhatsApp und Telefon zuerst, dann ein kurzes Formular.
-   Pflicht sind nur: worum es geht, der Name, und E-Mail ODER Telefon.
-   Geprüft wird beim Verlassen eines Feldes und beim Absenden, der Fokus
-   springt zum ersten Fehler. Der Betriebsname kommt aus der Bautafel. */
+/* Kontakt: WhatsApp und Telefon zuerst, daneben eine Anfrage mit einer
+   Frage pro Bildschirm. Zuerst Antippen (Kacheln), dann Freitext, zuletzt
+   Name und E-Mail oder Telefon. Pflicht sind nur: worum es geht, der Name,
+   und E-Mail ODER Telefon. Jeder Schritt wird geprüft, bevor es weitergeht. */
+
+const SCHRITTE = ["anliegen", "zeit", "betrieb", "text", "name", "erreichbar"] as const;
+const GESAMT = SCHRITTE.length;
 
 type Fehler = Partial<Record<"anliegen" | "name" | "erreichbar" | "email" | "telefon", string>>;
 type Zustand = "bereit" | "sendet" | "fertig" | "fehler" | "zuviele";
@@ -28,11 +31,16 @@ export function Kontakt() {
   const [telefon, setTelefon] = useState("");
   const [fehler, setFehler] = useState<Fehler>({});
   const [zustand, setZustand] = useState<Zustand>("bereit");
-  const [zusammenfassung, setZusammenfassung] = useState("");
   const geoeffnet = useRef(0);
   const form = useRef<HTMLFormElement>(null);
   const erfolg = useRef<HTMLDivElement>(null);
   const zumFehler = useRef(false);
+  const frage = useRef<HTMLDivElement>(null);
+  const [schritt, setSchritt] = useState(0);
+  const [richtung, setRichtung] = useState<1 | -1>(1);
+  const bewegt = useRef(false);
+  const warte = useRef(0);
+  const art = SCHRITTE[schritt];
 
   useEffect(() => {
     geoeffnet.current = Date.now();
@@ -50,6 +58,46 @@ export function Kontakt() {
   }, [fehler]);
 
   const betrieb = betriebStore.trim();
+  const vorname = person.trim().split(/\s+/)[0] ?? "";
+  const istText = art === "betrieb" || art === "text" || art === "name";
+  const leerOptional = (art === "betrieb" && !betrieb) || (art === "text" && !text.trim());
+
+  // Nach jedem Schrittwechsel den Fokus auf die neue Frage setzen, aber erst,
+  // wenn der Besucher selbst geklickt hat (sonst springt die Seite beim Laden).
+  useEffect(() => {
+    if (!bewegt.current) return;
+    const el = frage.current?.querySelector<HTMLElement>("input, textarea, [aria-pressed='true'], .lauf-titel");
+    el?.focus({ preventScroll: true });
+  }, [schritt]);
+
+  useEffect(() => () => window.clearTimeout(warte.current), []);
+
+  function geheZu(ziel: number) {
+    window.clearTimeout(warte.current);
+    bewegt.current = true;
+    setRichtung(ziel > schritt ? 1 : -1);
+    setSchritt(Math.max(0, Math.min(GESAMT - 1, ziel)));
+  }
+
+  // Kurz warten, damit man die gewählte Kachel noch aufleuchten sieht.
+  function spaeter(f: () => void) {
+    window.clearTimeout(warte.current);
+    warte.current = window.setTimeout(f, 260);
+  }
+
+  function weiter() {
+    if (art === "name") {
+      if (person.trim().length < 2) {
+        setFehler((alt) => ({ ...alt, name: k.pflichtName }));
+        return;
+      }
+    }
+    geheZu(schritt + 1);
+  }
+
+  function zurueck() {
+    geheZu(schritt - 1);
+  }
 
   function pruefe(): Fehler {
     const f: Fehler = {};
@@ -79,16 +127,20 @@ export function Kontakt() {
 
   async function senden(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (art !== "erreichbar") {
+      weiter();
+      return;
+    }
     if (zustand === "sendet") return;
     const f = pruefe();
     const anzahl = Object.values(f).filter(Boolean).length;
     setFehler(f);
     if (anzahl > 0) {
-      setZusammenfassung(fuelle(k.fehlerAnzahl, { n: anzahl }));
-      zumFehler.current = true;
+      if (f.anliegen) geheZu(0);
+      else if (f.name) geheZu(SCHRITTE.indexOf("name"));
+      else zumFehler.current = true;
       return;
     }
-    setZusammenfassung("");
     if (FORMULAR_AUS) {
       setZustand("fehler");
       return;
@@ -119,7 +171,9 @@ export function Kontakt() {
         else neu.erreichbar = k.pflichtErreichbar;
       }
       setFehler(neu);
-      zumFehler.current = true;
+      if (neu.anliegen) geheZu(0);
+      else if (neu.name) geheZu(SCHRITTE.indexOf("name"));
+      else zumFehler.current = true;
       setZustand("bereit");
     } else setZustand("fehler");
   }
@@ -167,112 +221,140 @@ export function Kontakt() {
         {zustand === "fertig" ? (
           <div className="anfrage-erfolg" tabIndex={-1} ref={erfolg} role="status">
             <h3>{k.erfolgTitel}</h3>
-            <p>{fuelle(k.erfolgText, { name: person.trim().split(/\s+/)[0] ?? "" })}</p>
+            <p>{fuelle(k.erfolgText, { name: vorname })}</p>
             <a className="textlink" href={whatsappLink(waText)} target="_blank" rel="noopener noreferrer">
               {k.erfolgEilig}
             </a>
           </div>
         ) : (
           <form className="anfrage" ref={form} onSubmit={senden} noValidate>
-            <Wahl
-              legende={k.anliegenLabel}
-              name="anliegen"
-              optionen={k.anliegen}
-              wert={anliegen}
-              setze={(w) => {
-                setAnliegen(w);
-                leere("anliegen");
-              }}
-              fehler={fehler.anliegen}
-            />
-
-            <Feld
-              id="a-betrieb"
-              label={k.betriebLabel}
-              hinweis={k.freiwillig}
-              wert={betriebStore}
-              setze={setzeName}
-              autoComplete="organization"
-            />
-
-            <Wahl
-              legende={k.zeitLabel}
-              hinweis={k.freiwillig}
-              name="zeitrahmen"
-              optionen={k.zeit}
-              wert={zeit}
-              setze={setZeit}
-            />
-
-            <div className="feld">
-              <label htmlFor="a-text">
-                {k.textLabel} <span className="leise">{k.freiwillig}</span>
-              </label>
-              <textarea
-                id="a-text"
-                rows={3}
-                maxLength={1500}
-                placeholder={k.textPlatzhalter}
-                value={text}
-                aria-describedby="a-text-hinweis"
-                onInput={(e) => setText((e.target as HTMLTextAreaElement).value)}
-              />
-              <p className="feld-hinweis" id="a-text-hinweis">
-                {k.textHinweis}
-              </p>
+            <div className="lauf-kopf">
+              <div
+                className="lauf-balken"
+                role="progressbar"
+                aria-valuemin={1}
+                aria-valuemax={GESAMT}
+                aria-valuenow={schritt + 1}
+                aria-label={fuelle(k.schrittVon, { n: schritt + 1, gesamt: GESAMT })}
+              >
+                <span style={{ "--anteil": (schritt + 1) / GESAMT } as React.CSSProperties} />
+              </div>
+              <span className="lauf-zahl mono" aria-hidden="true">
+                {schritt + 1}/{GESAMT}
+              </span>
             </div>
 
-            <Feld
-              id="a-name"
-              label={k.nameLabel}
-              wert={person}
-              setze={(w) => {
-                setPerson(w);
-                leere("name");
-              }}
-              beimVerlassen={() => pruefeFeld("name")}
-              autoComplete="name"
-              fehler={fehler.name}
-            />
+            <div key={schritt} className={`lauf-frage ${richtung > 0 ? "rein-vor" : "rein-zurueck"}`} ref={frage}>
+              {art === "anliegen" && (
+                <Kacheln
+                  frage={k.anliegenLabel}
+                  optionen={k.anliegen}
+                  wert={anliegen}
+                  waehle={(w) => {
+                    setAnliegen(w);
+                    leere("anliegen");
+                    spaeter(weiter);
+                  }}
+                  fehler={fehler.anliegen}
+                />
+              )}
 
-            <fieldset className="erreichbar" aria-describedby="a-erreichbar-hinweis">
-              <legend className="nur-lesen">{k.erreichbarHinweis}</legend>
-              <div className="anfrage-paar">
-                <Feld
-                  id="a-mail"
-                  label={k.mailLabel}
-                  typ="email"
-                  modus="email"
-                  wert={email}
-                  setze={(w) => {
-                    setEmail(w);
-                    leere("email");
+              {art === "zeit" && (
+                <Kacheln
+                  frage={k.zeitLabel}
+                  optionen={k.zeit}
+                  wert={zeit}
+                  waehle={(w) => {
+                    setZeit(w);
+                    spaeter(weiter);
                   }}
-                  beimVerlassen={() => pruefeFeld("email")}
-                  autoComplete="email"
-                  fehler={fehler.email}
-                  gruppenFehler={!!fehler.erreichbar}
                 />
+              )}
+
+              {art === "betrieb" && (
+                <Feld id="a-betrieb" label={k.betriebLabel} gross wert={betriebStore} setze={setzeName} autoComplete="organization" />
+              )}
+
+              {art === "text" && (
+                <div className="feld feld-gross">
+                  <label htmlFor="a-text">{k.textLabel}</label>
+                  <textarea
+                    id="a-text"
+                    rows={3}
+                    maxLength={1500}
+                    placeholder={k.textPlatzhalter}
+                    value={text}
+                    aria-describedby="a-text-hinweis"
+                    onInput={(e) => setText((e.target as HTMLTextAreaElement).value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        weiter();
+                      }
+                    }}
+                  />
+                  <p className="feld-hinweis" id="a-text-hinweis">
+                    {k.textHinweis}
+                  </p>
+                </div>
+              )}
+
+              {art === "name" && (
                 <Feld
-                  id="a-tel"
-                  label={k.telLabel}
-                  typ="tel"
-                  modus="tel"
-                  wert={telefon}
+                  id="a-name"
+                  label={k.nameFrage}
+                  gross
+                  wert={person}
                   setze={(w) => {
-                    setTelefon(w);
-                    leere("telefon");
+                    setPerson(w);
+                    leere("name");
                   }}
-                  beimVerlassen={() => pruefeFeld("telefon")}
-                  autoComplete="tel"
-                  fehler={fehler.telefon}
-                  gruppenFehler={!!fehler.erreichbar}
+                  autoComplete="name"
+                  fehler={fehler.name}
                 />
-              </div>
-              <p className={fehler.erreichbar ? "feld-fehler" : "feld-hinweis"} id="a-erreichbar-hinweis">
-                {fehler.erreichbar ?? k.erreichbarHinweis}
-              </p>
-            </fieldset>
+              )}
+
+              {art === "erreichbar" && (
+                <fieldset className="erreichbar" aria-describedby="a-erreichbar-hinweis">
+                  <legend className="lauf-titel">{vorname ? fuelle(k.erreichbarFrageMitName, { name: vorname }) : k.erreichbarFrage}</legend>
+                  <div className="anfrage-paar">
+                    <Feld
+                      id="a-mail"
+                      label={k.mailLabel}
+                      typ="email"
+                      modus="email"
+                      wert={email}
+                      setze={(w) => {
+                        setEmail(w);
+                        leere("email");
+                      }}
+                      beimVerlassen={() => pruefeFeld("email")}
+                      autoComplete="email"
+                      fehler={fehler.email}
+                      gruppenFehler={!!fehler.erreichbar}
+                    />
+                    <Feld
+                      id="a-tel"
+                      label={k.telLabel}
+                      typ="tel"
+                      modus="tel"
+                      wert={telefon}
+                      setze={(w) => {
+                        setTelefon(w);
+                        leere("telefon");
+                      }}
+                      beimVerlassen={() => pruefeFeld("telefon")}
+                      autoComplete="tel"
+                      fehler={fehler.telefon}
+                      gruppenFehler={!!fehler.erreichbar}
+                    />
+                  </div>
+                  <p className={fehler.erreichbar ? "feld-fehler" : "feld-hinweis"} id="a-erreichbar-hinweis">
+                    {fehler.erreichbar ?? k.erreichbarHinweis}
+                  </p>
+                </fieldset>
+              )}
+            </div>
 
             {/* Honeypot: für Menschen unsichtbar, für Screenreader ausgeblendet. */}
             <div className="honeypot" aria-hidden="true">
@@ -280,16 +362,37 @@ export function Kontakt() {
               <input id="a-firma" name="firma" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="anfrage-fuss">
-              <button className="knopf knopf-voll" type="submit" disabled={zustand === "sendet"}>
-                {zustand === "sendet" ? k.sendet : k.senden}
-              </button>
-              <p className="leise anfrage-hinweis">{k.datenschutzHinweis}</p>
+            <div className="lauf-fuss">
+              {schritt > 0 ? (
+                <button type="button" className="lauf-zurueck" onClick={zurueck}>
+                  {k.zurueck}
+                </button>
+              ) : (
+                <span />
+              )}
+              <div className="lauf-vor">
+                {art === "zeit" && (
+                  <button type="button" className="lauf-zurueck" onClick={weiter}>
+                    {k.ueberspringen}
+                  </button>
+                )}
+                {istText && (
+                  <>
+                    <span className="lauf-enter leise">{k.enterHinweis}</span>
+                    <button className="knopf knopf-voll" type="submit">
+                      {leerOptional ? k.ueberspringen : k.weiter}
+                    </button>
+                  </>
+                )}
+                {art === "erreichbar" && (
+                  <button className="knopf knopf-voll" type="submit" disabled={zustand === "sendet"}>
+                    {zustand === "sendet" ? k.sendet : k.senden}
+                  </button>
+                )}
+              </div>
             </div>
 
-            <p className="anfrage-zusammenfassung" role="alert">
-              {zusammenfassung}
-            </p>
+            {art === "erreichbar" && <p className="leise anfrage-hinweis">{k.datenschutzHinweis}</p>}
 
             {(zustand === "fehler" || zustand === "zuviele") && (
               <div className="anfrage-fehler" role="alert">
@@ -317,57 +420,66 @@ export function Kontakt() {
   );
 }
 
-function Wahl({
-  legende,
-  hinweis,
-  name,
+/* Grosse Antwort-Kacheln. Antippen wählt und geht weiter. Auf dem Computer
+   wählen auch die Tasten 1 bis 4. */
+function Kacheln({
+  frage,
   optionen,
   wert,
-  setze,
+  waehle,
   fehler,
 }: {
-  legende: string;
-  hinweis?: string;
-  name: string;
+  frage: string;
   optionen: { wert: string; text: string }[];
   wert: string;
-  setze: (v: string) => void;
+  waehle: (v: string) => void;
   fehler?: string;
 }) {
-  const fehlerId = `${name}-fehler`;
+  useEffect(() => {
+    function taste(e: KeyboardEvent) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const ziel = e.target as HTMLElement;
+      if (ziel.closest("input, textarea")) return;
+      if (!ziel.closest(".anfrage") && document.activeElement !== document.body) return;
+      const i = Number(e.key) - 1;
+      if (i >= 0 && i < optionen.length) {
+        e.preventDefault();
+        waehle(optionen[i].wert);
+      }
+    }
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  });
   return (
-    <fieldset className="wahl">
-      <legend>
-        {legende} {hinweis && <span className="leise">{hinweis}</span>}
-      </legend>
-      <div className="wahl-knoepfe">
+    <div className="kacheln-gruppe" role="group" aria-labelledby="lauf-titel">
+      <h3 className="lauf-titel" id="lauf-titel" tabIndex={-1}>
+        {frage}
+      </h3>
+      <div className="kacheln">
         {optionen.map((o, i) => (
-          <label key={o.wert} className="chip">
-            <input
-              type="radio"
-              name={name}
-              value={o.wert}
-              checked={wert === o.wert}
-              onChange={() => setze(o.wert)}
-              aria-invalid={fehler && i === 0 ? true : undefined}
-              aria-describedby={fehler ? fehlerId : undefined}
-            />
+          <button
+            type="button"
+            key={o.wert}
+            className="antwort"
+            aria-pressed={wert === o.wert}
+            onClick={() => waehle(o.wert)}
+          >
+            <span className="antwort-taste mono" aria-hidden="true">
+              {i + 1}
+            </span>
             <span>{o.text}</span>
-          </label>
+          </button>
         ))}
       </div>
-      {fehler && (
-        <p className="feld-fehler" id={fehlerId}>
-          {fehler}
-        </p>
-      )}
-    </fieldset>
+      {fehler && <p className="feld-fehler">{fehler}</p>}
+    </div>
   );
 }
 
 function Feld({
   id,
   label,
+  gross,
   hinweis,
   typ = "text",
   modus,
@@ -380,6 +492,7 @@ function Feld({
 }: {
   id: string;
   label: string;
+  gross?: boolean;
   hinweis?: string;
   typ?: string;
   modus?: "email" | "tel";
@@ -392,7 +505,7 @@ function Feld({
 }) {
   const beschrieben = [fehler ? `${id}-fehler` : "", gruppenFehler ? "a-erreichbar-hinweis" : ""].filter(Boolean).join(" ");
   return (
-    <div className="feld">
+    <div className={gross ? "feld feld-gross" : "feld"}>
       <label htmlFor={id}>
         {label} {hinweis && <span className="leise">{hinweis}</span>}
       </label>

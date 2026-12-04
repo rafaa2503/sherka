@@ -92,7 +92,7 @@ export function kopfDaten(sprache: Sprache, art: SeitenArt): Kopf {
       {
         "@type": "Person",
         "@id": `${DOMAIN}/#raffa`,
-        name: "Raffa Amro Elsherkasi",
+        name: "Rafaa El Sherkasi",
         jobTitle: sprache === "fr" ? "Développeur web" : "Webentwickler",
         knowsLanguage: ["de", "fr"],
         worksFor: { "@id": `${DOMAIN}/#firma` },

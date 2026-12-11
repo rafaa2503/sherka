@@ -51,8 +51,8 @@ export const projekte: Projekt[] = [
     domainBei: "kunde",
     einbettbar: false,
     text: {
-      de: { was: "Frauen-Club mit Shop und Abo" },
-      fr: { was: "Club de femmes avec boutique et abonnement" },
+      de: { was: "Social Club für Frauen, mit Shop, Monatsabo und CRM" },
+      fr: { was: "Club social pour femmes, avec boutique, abonnement mensuel et CRM" },
     },
   },
   {
@@ -99,5 +99,4 @@ export const projekte: Projekt[] = [
 /** Aussagen, die Raffa vor dem Livegang bestätigen muss. */
 export const BESTAETIGEN = [
   "bern-zahnarzt-team.ch: Sind die Öffnungszeiten im Code für Google ausgezeichnet (Rich-Results-Test)?",
-  "Alle Kunden: schriftliche Freigabe für Name, Bild und Live-Ansicht.",
 ];

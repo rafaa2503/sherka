@@ -1,6 +1,6 @@
 import type { Sprache } from "../lib/sprache";
 
-/* Die vier echten Referenzen. Nur Prüfpunkte, die stimmen. Was Raffa noch
+/* Die echten Referenzen. Nur Prüfpunkte, die stimmen. Was Raffa noch
    bestätigen muss, steht in BESTAETIGEN (npm run startklar listet es).
    Reihenfolge: zuerst die Betriebe aus der Region, kamil-energy zuletzt. */
 
@@ -41,6 +41,19 @@ export const projekte: Projekt[] = [
       fr: "Je reçois régulièrement des compliments de la part de mes clients. Je recommande vivement Sherka.",
     },
     stimmeVon: { de: "Bledi, Biel", fr: "Bledi, Bienne" },
+  },
+  {
+    domain: "teemarclub.com",
+    url: "https://teemarclub.com",
+    bild: "/shots/teemarclub.com.webp",
+    bildBreite: 1240,
+    bildHoehe: 775,
+    domainBei: "kunde",
+    einbettbar: false,
+    text: {
+      de: { was: "Frauen-Club mit Shop und Abo" },
+      fr: { was: "Club de femmes avec boutique et abonnement" },
+    },
   },
   {
     domain: "bern-zahnarzt-team.ch",
@@ -86,5 +99,5 @@ export const projekte: Projekt[] = [
 /** Aussagen, die Raffa vor dem Livegang bestätigen muss. */
 export const BESTAETIGEN = [
   "bern-zahnarzt-team.ch: Sind die Öffnungszeiten im Code für Google ausgezeichnet (Rich-Results-Test)?",
-  "Alle vier Kunden: schriftliche Freigabe für Name, Bild und Live-Ansicht.",
+  "Alle Kunden: schriftliche Freigabe für Name, Bild und Live-Ansicht.",
 ];

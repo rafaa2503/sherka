@@ -13,7 +13,7 @@ import { typoFr } from "../lib/typo";
 
 export const fr: Woerter = typoFr({
   meta: {
-    titel: "Création de site internet pour PME et indépendants | Sherka",
+    titel: "Création de site internet en Suisse : des sites qui amènent des clients | Sherka",
     beschreibung:
       "Nous créons et entretenons des sites internet qui amènent des demandes aux salons, cabinets, restaurants et artisans. Le premier rendez-vous est gratuit.",
     ogTitel: "Des sites internet pensés pour vous amener des clients.",
@@ -39,18 +39,13 @@ export const fr: Woerter = typoFr({
 
   hero: {
     titel: "Plus de clients. Moins de tracas.",
-    unter: "Beaucoup d'entreprises ont un beau site. Nous créons le vôtre pour qu'il vous amène des clients.",
+    unter: "C'est sur votre site que l'on décide de vous appeler ou non. Nous le construisons pour qu'on vous appelle.",
     cta: "Prendre rendez-vous",
     ctaHinweis: "Gratuit et sans engagement.",
     wahlTitel: "Nos réalisations",
     zeigen: "Afficher {domain} sur l'appareil",
     laptopAlt: "{domain} sur un ordinateur portable",
     handyAlt: "{domain} sur un smartphone",
-    messTitel: "Mesuré à l'instant sur votre appareil",
-    messLcp: "Page affichée en",
-    messFcp: "Premier contenu affiché en",
-    messRichtLcp: "Google recommande : moins de 2,5 secondes",
-    messRichtFcp: "Google recommande : moins de 1,8 seconde",
   },
 
   intro: {
@@ -64,6 +59,8 @@ export const fr: Woerter = typoFr({
     zurueck: "Exemple précédent",
     weiter: "Exemple suivant",
     bildAlt: "Page d'accueil de {domain}",
+    fallstudie: "Comment le site est construit",
+    fallstudiePfad: "/fr/realisations/bledi/",
   },
 
   vorteile: {
@@ -165,6 +162,15 @@ export const fr: Woerter = typoFr({
     fehlerAnzahl: "Champs à compléter : {n}",
 
     datenschutzHinweis: "Nous n'utilisons vos données que pour vous répondre.",
+
+    schrittVon: "{n} sur {gesamt}",
+    zurueck: "Retour",
+    weiter: "Continuer",
+    ueberspringen: "Passer",
+    enterHinweis: "ou appuyez sur Entrée",
+    nameFrage: "Comment vous appelez-vous ?",
+    erreichbarFrage: "Comment vous joindre ?",
+    erreichbarFrageMitName: "Merci, {name}. Comment vous joindre ?",
   },
 
   aktionsleiste: {
@@ -178,6 +184,8 @@ export const fr: Woerter = typoFr({
     ort: "Bienne",
     impressum: "Mentions légales",
     datenschutz: "Protection des données",
+    ueber: "À propos",
+    ueberPfad: "/fr/a-propos/",
     impressumPfad: "/fr/mentions-legales/",
     datenschutzPfad: "/fr/protection-des-donnees/",
   },

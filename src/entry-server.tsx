@@ -3,6 +3,7 @@ import App from "./App";
 import { Recht, NichtGefunden, type RechtSeite } from "./abschnitte/Recht";
 import { SprachProvider, WOERTER, type Sprache } from "./lib/sprache";
 import { kopfDaten } from "./lib/kopf";
+import { SeiteBledi, SeiteUeber } from "./abschnitte/Seiten";
 
 /* Wird nur beim Build benutzt (scripts/vorrendern.mjs). Liefert für jede
    Seite das HTML des Inhalts und die Kopfdaten. Hier darf nichts window
@@ -27,6 +28,15 @@ export function renderRecht(sprache: Sprache, seite: RechtSeite) {
       </SprachProvider>,
     ),
     kopf: kopfDaten(sprache, seite),
+  };
+}
+
+export function renderSeite(sprache: Sprache, art: "bledi" | "ueber") {
+  return {
+    html: renderToString(
+      <SprachProvider sprache={sprache}>{art === "bledi" ? <SeiteBledi /> : <SeiteUeber />}</SprachProvider>,
+    ),
+    kopf: kopfDaten(sprache, art),
   };
 }
 

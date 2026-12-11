@@ -80,6 +80,10 @@ for (const sprache of ["de", "fr"]) {
     const r = server.renderRecht(sprache, art);
     geschrieben.push(await schreibe(r.kopf.pfad, seite(r, { mitJs: false })));
   }
+  for (const art of ["bledi", "ueber"]) {
+    const r = server.renderSeite(sprache, art);
+    geschrieben.push(await schreibe(r.kopf.pfad, seite(r, { mitJs: false })));
+  }
 }
 const nf = server.render404();
 geschrieben.push(await schreibe("404.html", seite(nf, { mitJs: false })));
@@ -211,19 +215,24 @@ await writeFile(path.join(DIST, ".htaccess"), ht.join("\n") + "\n");
 // ---------- Suchmaschinen ----------
 
 const heute = new Date().toISOString().slice(0, 10);
+const SEITEN = [
+  ["/", "/fr/"],
+  ["/arbeiten/bledi/", "/fr/realisations/bledi/"],
+  ["/ueber-uns/", "/fr/a-propos/"],
+];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${["/", "/fr/"]
-  .map(
+${SEITEN.flatMap(([de, fr]) =>
+  [de, fr].map(
     (p) => `  <url>
     <loc>${DOMAIN}${p}</loc>
     <lastmod>${heute}</lastmod>
-    <xhtml:link rel="alternate" hreflang="de-CH" href="${DOMAIN}/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="${DOMAIN}/fr/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="${DOMAIN}${de}" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="${DOMAIN}${fr}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}${de}" />
   </url>`,
-  )
-  .join("\n")}
+  ),
+).join("\n")}
 </urlset>
 `;
 await writeFile(path.join(DIST, "sitemap.xml"), sitemap);

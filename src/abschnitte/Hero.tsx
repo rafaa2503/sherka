@@ -238,6 +238,11 @@ export function Hero() {
                 <p>{stimme.stimme[sprache]}</p>
               </blockquote>
               <figcaption>{stimme.stimmeVon[sprache]}</figcaption>
+              {stimme.domain === "bledi-bienne.ch" && (
+                <a className="pfeillink stimme-link" href={t.arbeiten.fallstudiePfad}>
+                  {t.arbeiten.fallstudie}
+                </a>
+              )}
             </figure>
           )}
         </div>

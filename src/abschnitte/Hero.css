@@ -418,3 +418,5 @@ html[data-bewegung="voll"] .szene {
     animation: none !important;
   }
 }
+
+.stimme-link { font-size: var(--t-klein); min-height: 32px; }

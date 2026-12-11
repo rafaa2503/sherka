@@ -5,7 +5,7 @@ import { projekte } from "../data/projekte";
 import { IconPfeil } from "./Icons";
 import "./Arbeiten.css";
 
-/* Einleitung im Apple-Satz und die vier Arbeiten als Karussell mit grossen
+/* Einleitung im Apple-Satz und die Arbeiten als Karussell mit grossen
    Kacheln, wie die Produktreihen auf apple.com. Wischen am Handy, Pfeile am
    Computer, Scroll-Snap statt Skript-Animation. */
 

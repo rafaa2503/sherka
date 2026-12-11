@@ -76,6 +76,7 @@ export function Kopf() {
               {t.kopf.links[k]}
             </a>
           ))}
+          <a href={t.fuss.ueberPfad}>{t.fuss.ueber}</a>
         </nav>
 
         <div className="kopf-werkzeuge">
@@ -125,6 +126,7 @@ export function Kopf() {
               {t.kopf.links[k]}
             </a>
           ))}
+          <a href={t.fuss.ueberPfad}>{t.fuss.ueber}</a>
         </nav>
         <a className="knopf knopf-voll" href="#kontakt" onClick={() => setOffen(false)}>
           {t.kopf.anfragen}

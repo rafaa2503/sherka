@@ -13,9 +13,9 @@ import { typoFr } from "../lib/typo";
 
 export const fr: Woerter = typoFr({
   meta: {
-    titel: "Création de site internet en Suisse : des sites qui amènent des clients | Sherka",
+    titel: "Création de sites internet en Suisse qui amènent des clients | Sherka",
     beschreibung:
-      "Nous créons et entretenons des sites internet qui amènent des demandes aux salons, cabinets, restaurants et artisans. Le premier rendez-vous est gratuit.",
+      "Nous créons des sites internet qui amènent des demandes et nous les entretenons. Vous modifiez vous-même textes, images et prix. Le premier rendez-vous est gratuit.",
     ogTitel: "Des sites internet pensés pour vous amener des clients.",
   },
 
@@ -25,6 +25,7 @@ export const fr: Woerter = typoFr({
     links: {
       arbeiten: "Réalisations",
       vorteile: "Avantages",
+      leistungen: "Prestations",
       ablauf: "Déroulement",
       faq: "Questions",
     },
@@ -76,7 +77,37 @@ export const fr: Woerter = typoFr({
       },
       {
         gross: "C'est nous qui nous occupons de la technique.",
-        text: "Nous tenons votre site à jour et faisons les modifications à votre place.",
+        text: "Nous tenons votre site à jour. Textes, images et prix, vous les modifiez vous-même quand vous voulez.",
+      },
+    ],
+  },
+
+  leistungen: {
+    titel: "Ce que nous faisons pour vous.",
+    liste: [
+      {
+        was: "Recevoir des commandes en ligne",
+        text: "Vos clients commandent sur votre site, et vous retrouvez toutes les commandes au même endroit.",
+      },
+      {
+        was: "Rendez-vous et réservations",
+        text: "Vos clients réservent eux-mêmes, aussi le soir et le week-end. Votre téléphone sonne moins.",
+      },
+      {
+        was: "Boutique, billetterie et abonnements",
+        text: "Vous vendez directement sur votre site, avec paiement et vue d'ensemble de vos clients.",
+      },
+      {
+        was: "Modifier vous-même le contenu",
+        text: "Vous adaptez vous-même textes, images et prix, depuis votre téléphone ou votre ordinateur.",
+      },
+      {
+        was: "Être trouvé sur Google",
+        text: "Nous créons votre fiche d'établissement Google et annonçons votre site à Google.",
+      },
+      {
+        was: "Hébergement et suivi",
+        text: "Votre site est hébergé sur des serveurs en Suisse. Nous nous chargeons des mises à jour et des sauvegardes.",
       },
     ],
   },
@@ -88,6 +119,12 @@ export const fr: Woerter = typoFr({
       { was: "Vous recevez une première maquette.", text: "Vous nous dites ce que vous aimeriez y changer." },
       { was: "Avec votre feu vert, nous nous mettons au travail.", text: "Nous ne mettons votre site en ligne que lorsque vous êtes d'accord." },
     ],
+  },
+
+  person: {
+    titel: "Qui se cache derrière Sherka.",
+    text: "Rafaa El Sherkasi, informaticien CFC. C'est lui que vous rencontrez dès le premier rendez-vous, et c'est lui qui construit votre site.",
+    fotoAlt: "Rafaa El Sherkasi",
   },
 
   faq: {
@@ -104,6 +141,22 @@ export const fr: Woerter = typoFr({
       {
         frage: "Et après, je dépends de vous ?",
         antwort: "Non, l'adresse de votre site est enregistrée à votre nom, ou nous la mettons à votre nom.",
+      },
+      {
+        frage: "Est-ce que ça s'adapte à ma façon de travailler ?",
+        antwort: "Expliquez-nous lors du premier entretien comment vous travaillez aujourd'hui. Nous vous dirons franchement ce qui vaut la peine pour vous, et ce qui ne la vaut pas.",
+      },
+      {
+        frage: "Combien ça coûte ?",
+        antwort: "Cela dépend de ce que votre site doit faire. Après le premier entretien, vous recevez une offre à prix fixe. Ensuite, vous ne payez plus que l'hébergement.",
+      },
+      {
+        frage: "Qui m'aide si quelque chose ne fonctionne pas ?",
+        antwort: "Nous. Nous nous occupons de l'hébergement, des mises à jour et de la sécurité, et nous répondons gratuitement à vos questions.",
+      },
+      {
+        frage: "Est-ce qu'on me trouvera sur Google ?",
+        antwort: "Nous préparons votre site pour Google et, si vous le souhaitez, votre fiche d'établissement Google. Aucun prestataire honnête ne vous promettra la première place.",
       },
     ],
   },
@@ -151,7 +204,7 @@ export const fr: Woerter = typoFr({
     fehlerTitel: "Le message n'est pas parti",
     fehlerText: "Vos informations sont toujours là. Réessayez ou contactez-nous directement :",
     zuViele:
-      "Il y a eu trop d'essais en peu de temps. Merci de réessayer un peu plus tard ou de nous contacter par téléphone ou sur WhatsApp.",
+      "Il y a eu trop d'essais en peu de temps. Merci de réessayer un peu plus tard ou de nous écrire sur WhatsApp.",
     aus: "Le formulaire est désactivé dans cet aperçu.",
 
     pflichtAnliegen: "Indiquez-nous de quoi il s'agit.",
@@ -188,6 +241,7 @@ export const fr: Woerter = typoFr({
     ueberPfad: "/fr/a-propos/",
     impressumPfad: "/fr/mentions-legales/",
     datenschutzPfad: "/fr/protection-des-donnees/",
+    instagram: "Instagram",
   },
 
   nichtGefunden: {

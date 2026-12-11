@@ -8,7 +8,7 @@ export const de = {
   meta: {
     titel: "Webdesign Schweiz: Websites, die Kunden bringen | Sherka",
     beschreibung:
-      "Wir bauen Websites für Salons, Praxen, Restaurants und Handwerker, die Anfragen bringen, und betreuen sie danach. Das Erstgespräch ist kostenlos.",
+      "Wir bauen Websites, die Anfragen bringen, und betreuen sie danach. Texte, Bilder und Preise ändern Sie selbst. Das Erstgespräch ist kostenlos.",
     ogTitel: "Websites, die Kunden bringen, statt nur gut auszusehen.",
   },
 
@@ -18,6 +18,7 @@ export const de = {
     links: {
       arbeiten: "Beispiele",
       vorteile: "Vorteile",
+      leistungen: "Leistungen",
       ablauf: "Ablauf",
       faq: "Fragen",
     },
@@ -69,7 +70,37 @@ export const de = {
       },
       {
         gross: "Um die Technik kümmern wir uns, nicht Sie.",
-        text: "Wir halten Ihre Seite aktuell und erledigen Änderungen für Sie.",
+        text: "Wir halten Ihre Seite aktuell. Texte, Bilder und Preise ändern Sie selbst, wann Sie wollen.",
+      },
+    ],
+  },
+
+  leistungen: {
+    titel: "Was wir für Sie machen.",
+    liste: [
+      {
+        was: "Bestellungen online annehmen",
+        text: "Ihre Kunden bestellen über Ihre Seite, und Sie sehen alle Bestellungen an einem Ort.",
+      },
+      {
+        was: "Termine und Reservationen",
+        text: "Ihre Kunden buchen selbst, auch abends und am Wochenende. Ihr Telefon klingelt weniger.",
+      },
+      {
+        was: "Shop, Tickets und Abos",
+        text: "Sie verkaufen direkt über Ihre Seite, mit Zahlung und Übersicht über Ihre Kunden.",
+      },
+      {
+        was: "Inhalte selbst ändern",
+        text: "Texte, Bilder und Preise passen Sie selbst an, am Handy oder am Computer.",
+      },
+      {
+        was: "Bei Google gefunden werden",
+        text: "Wir richten Ihr Google-Unternehmensprofil ein und melden Ihre Seite bei Google an.",
+      },
+      {
+        was: "Hosting und Betreuung",
+        text: "Ihre Seite liegt auf Servern in der Schweiz. Updates und Sicherungen übernehmen wir.",
       },
     ],
   },
@@ -81,6 +112,13 @@ export const de = {
       { was: "Sie erhalten einen ersten Entwurf.", text: "Sie sagen uns, was Sie daran ändern möchten." },
       { was: "Auf Ihren Wunsch startet dann die Arbeit.", text: "Online geht Ihre Seite erst, wenn Sie einverstanden sind." },
     ],
+  },
+
+  /* Wer hinter Sherka steht. In der dritten Person, die Seite spricht als "wir". */
+  person: {
+    titel: "Wer hinter Sherka steht.",
+    text: "Rafaa El Sherkasi, gelernter Informatiker EFZ. Mit ihm reden Sie vom ersten Gespräch an, und er baut Ihre Seite.",
+    fotoAlt: "Rafaa El Sherkasi",
   },
 
   faq: {
@@ -97,6 +135,22 @@ export const de = {
       {
         frage: "Bin ich danach von Ihnen abhängig?",
         antwort: "Nein, die Internetadresse läuft auf Ihren Namen, oder wir schreiben sie auf Sie um.",
+      },
+      {
+        frage: "Passt das zu meinem Ablauf?",
+        antwort: "Erzählen Sie uns im Erstgespräch, wie Sie heute arbeiten. Dann sagen wir Ihnen ehrlich, was sich für Sie lohnt und was nicht.",
+      },
+      {
+        frage: "Was kostet das?",
+        antwort: "Das hängt davon ab, was Ihre Seite können muss. Nach dem Erstgespräch erhalten Sie eine feste Offerte. Danach zahlen Sie nur noch das Hosting.",
+      },
+      {
+        frage: "Wer hilft mir, wenn etwas nicht geht?",
+        antwort: "Wir. Hosting, Updates und Sicherheit übernehmen wir, und Fragen beantworten wir kostenlos.",
+      },
+      {
+        frage: "Werde ich bei Google gefunden?",
+        antwort: "Wir richten Ihre Seite für Google ein und auf Wunsch auch Ihr Google-Unternehmensprofil. Platz eins verspricht Ihnen niemand, der ehrlich ist.",
       },
     ],
   },
@@ -144,7 +198,7 @@ export const de = {
     fehlerTitel: "Das hat nicht geklappt",
     fehlerText: "Ihre Angaben sind noch da. Versuchen Sie es nochmals, oder erreichen Sie uns direkt:",
     zuViele:
-      "Das waren zu viele Versuche in kurzer Zeit. Versuchen Sie es bitte etwas später nochmals, oder erreichen Sie uns per Telefon oder WhatsApp.",
+      "Das waren zu viele Versuche in kurzer Zeit. Versuchen Sie es bitte etwas später nochmals, oder schreiben Sie uns per WhatsApp.",
     aus: "In dieser Vorschau ist das Formular abgeschaltet.",
 
     pflichtAnliegen: "Wählen Sie kurz aus, worum es geht.",
@@ -181,6 +235,7 @@ export const de = {
     ueberPfad: "/ueber-uns/",
     impressumPfad: "/impressum/",
     datenschutzPfad: "/datenschutz/",
+    instagram: "Instagram",
   },
 
   nichtGefunden: {
